@@ -1,0 +1,873 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90");
+
+    background-size: cover;
+    background-position: center;
+
+    z-index: -3;
+
+    transform: scale(1.03);
+}
+
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 15, 30, 0.92) 0%,
+            rgba(5, 15, 30, 0.72) 45%,
+            rgba(5, 15, 30, 0.45) 100%
+        );
+
+    z-index: -2;
+}
+
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+
+    min-height: calc(100vh - 90px);
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    padding: 50px 60px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        560px;
+
+    gap: 70px;
+
+    align-items: center;
+}
+
+
+
+/* =========================
+   BRAND
+========================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+
+.brand-icon {
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+
+    background:
+        rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(12px);
+
+    border:
+        1px solid rgba(255,255,255,0.2);
+}
+
+
+.brand h3 {
+
+    font-size: 18px;
+
+    letter-spacing: 1px;
+}
+
+
+.brand span {
+
+    font-size: 11px;
+
+    color: #b7c3d4;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero-content {
+
+    margin-top: 90px;
+
+    max-width: 650px;
+}
+
+
+.tag {
+
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(143, 230, 81, 0.12);
+
+    border:
+        1px solid rgba(143, 230, 81, 0.25);
+
+    color: #a5e86c;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+}
+
+
+.hero h1 {
+
+    margin-top: 22px;
+
+    font-size: clamp(48px, 5vw, 78px);
+
+    line-height: 1.02;
+
+    letter-spacing: -3px;
+
+    font-weight: 800;
+}
+
+
+.hero h1 span {
+
+    background:
+        linear-gradient(
+            90deg,
+            #8fe651,
+            #c2ff89
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero p {
+
+    margin-top: 28px;
+
+    max-width: 560px;
+
+    color: #d1dae7;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================
+   FEATURES
+========================= */
+
+.features {
+
+    margin-top: 45px;
+
+    display: flex;
+
+    gap: 12px;
+}
+
+
+.feature {
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 15px 18px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(10px);
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+}
+
+
+.feature-icon {
+
+    font-size: 23px;
+}
+
+
+.feature strong {
+
+    display: block;
+
+    font-size: 13px;
+}
+
+
+.feature small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #aebaca;
+
+    font-size: 10px;
+}
+
+
+
+/* =========================
+   PREDICTION CARD
+========================= */
+
+.prediction-card {
+
+    background:
+        rgba(255,255,255,0.94);
+
+    color: #132238;
+
+    border-radius: 28px;
+
+    padding: 34px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.35);
+
+    backdrop-filter: blur(20px);
+
+    animation: cardAppear 0.7s ease;
+}
+
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* =========================
+   CARD HEADER
+========================= */
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+.home-icon {
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+
+    background:
+        #e7f6df;
+}
+
+
+.card-header h2 {
+
+    font-size: 24px;
+
+    margin-bottom: 5px;
+}
+
+
+.card-header p {
+
+    font-size: 13px;
+
+    color: #718096;
+}
+
+
+
+/* =========================
+   INPUT GROUP
+========================= */
+
+.input-group {
+
+    margin-bottom: 24px;
+}
+
+
+.input-group > label {
+
+    display: block;
+
+    margin-bottom: 11px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #17263d;
+}
+
+
+.input-group > label span {
+
+    font-weight: 400;
+
+    color: #8b98a9;
+}
+
+
+
+/* =========================
+   TEXT INPUT
+========================= */
+
+#uiSqft {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: 1px solid #dfe5ec;
+
+    border-radius: 13px;
+
+    padding: 0 16px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    background: #f8fafc;
+
+    transition: 0.2s;
+}
+
+
+#uiSqft:focus {
+
+    border-color: #67bd38;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 4px rgba(103,189,56,0.12);
+}
+
+
+
+/* =========================
+   RADIO BUTTONS
+========================= */
+
+.button-group {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 8px;
+}
+
+
+.button-group input {
+
+    display: none;
+}
+
+
+.button-group label {
+
+    height: 45px;
+
+    border-radius: 11px;
+
+    border: 1px solid #dfe5ec;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    background: #f8fafc;
+
+    transition: all 0.2s;
+}
+
+
+.button-group label:hover {
+
+    border-color: #70c943;
+
+    transform: translateY(-2px);
+}
+
+
+.button-group input:checked + label {
+
+    background:
+        linear-gradient(
+            135deg,
+            #55ad32,
+            #7dd64e
+        );
+
+    color: white;
+
+    border-color: transparent;
+
+    box-shadow:
+        0 7px 18px rgba(81,177,46,0.28);
+}
+
+
+
+/* =========================
+   LOCATION
+========================= */
+
+#uiLocations {
+
+    width: 100%;
+
+    height: 52px;
+
+    border-radius: 13px;
+
+    border: 1px solid #dfe5ec;
+
+    background: #f8fafc;
+
+    padding: 0 16px;
+
+    font-size: 14px;
+
+    color: #344054;
+
+    outline: none;
+
+    cursor: pointer;
+}
+
+
+#uiLocations:focus {
+
+    border-color: #67bd38;
+
+    box-shadow:
+        0 0 0 4px rgba(103,189,56,0.12);
+}
+
+
+
+/* =========================
+   PREDICT BUTTON
+========================= */
+
+.predict-button {
+
+    width: 100%;
+
+    height: 55px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4ca82c,
+            #78ce48
+        );
+
+    box-shadow:
+        0 10px 25px rgba(76,168,44,0.3);
+
+    transition: all 0.2s;
+}
+
+
+.predict-button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 30px rgba(76,168,44,0.4);
+}
+
+
+.predict-button:active {
+
+    transform: translateY(0);
+}
+
+
+
+/* =========================
+   RESULT
+========================= */
+
+.result {
+
+    margin-top: 18px;
+
+    min-height: 76px;
+
+    border-radius: 16px;
+
+    padding: 15px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #effbea,
+            #f8fff5
+        );
+
+    border:
+        1px solid #d5ebc9;
+}
+
+
+.result-icon {
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #d9f2ce;
+
+    font-size: 20px;
+}
+
+
+.result-text {
+
+    flex: 1;
+}
+
+
+.result-text span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #5e8750;
+
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+
+.result-text strong {
+
+    font-size: 20px;
+
+    color: #24751c;
+}
+
+
+.result > b {
+
+    font-size: 16px;
+
+    color: #24751c;
+}
+
+
+
+/* =========================
+   PRIVACY
+========================= */
+
+.privacy {
+
+    margin-top: 70px;
+
+    font-size: 12px;
+
+    color: #bfcbd9;
+}
+
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    min-height: 90px;
+
+    background:
+        rgba(5,15,25,0.82);
+
+    backdrop-filter: blur(15px);
+
+    border-top:
+        1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 100px;
+}
+
+
+footer > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+}
+
+
+footer > div > span {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(123,210,75,0.12);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+
+footer strong {
+
+    display: block;
+
+    font-size: 13px;
+}
+
+
+footer small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8794a7;
+
+    font-size: 10px;
+}
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1050px) {
+
+    .container {
+
+        grid-template-columns: 1fr;
+
+        padding: 40px 30px;
+
+    }
+
+    .hero-content {
+
+        margin-top: 50px;
+
+    }
+
+    .prediction-card {
+
+        max-width: 600px;
+
+    }
+
+    footer {
+
+        gap: 30px;
+
+        padding: 20px;
+
+        flex-wrap: wrap;
+
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+
+        padding: 25px 18px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 45px;
+
+        letter-spacing: -2px;
+
+    }
+
+    .hero p {
+
+        font-size: 14px;
+
+    }
+
+    .features {
+
+        flex-direction: column;
+
+    }
+
+    .prediction-card {
+
+        padding: 23px;
+
+        border-radius: 20px;
+
+    }
+
+    .card-header h2 {
+
+        font-size: 20px;
+
+    }
+
+    footer {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+}

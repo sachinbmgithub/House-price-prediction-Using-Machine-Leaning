@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>Bengaluru Home Price Prediction</title>
+
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+ <!-- Background -->
+ <div class="background"></div>
+ <div class="overlay"></div>
+
+
+ <!-- Main Container -->
+ <main class="container">
+
+  <!-- LEFT SIDE -->
+  <section class="hero">
+
+   <div class="brand">
+    <div class="brand-icon">🏠</div>
+
+    <div>
+     <h3>BENGALURU</h3>
+     <span>PROPERTY PREDICTOR</span>
+    </div>
+   </div>
+
+
+   <div class="hero-content">
+
+    <span class="tag">
+     ✨ AI POWERED PROPERTY ANALYTICS
+    </span>
+
+    <h1>
+     Bengaluru
+     <br>
+     Home Price
+     <br>
+
+     <span>Prediction</span>
+    </h1>
+
+    <p>
+     Discover the estimated value of your dream home
+     using machine learning and Bangalore real-estate
+     market data.
+    </p>
+
+
+    <div class="features">
+
+     <div class="feature">
+      <div class="feature-icon">🏠</div>
+
+      <div>
+       <strong>Accurate</strong>
+       <small>ML Powered Predictions</small>
+      </div>
+     </div>
+
+
+     <div class="feature">
+      <div class="feature-icon">🛡️</div>
+
+      <div>
+       <strong>Reliable</strong>
+       <small>Data Driven Results</small>
+      </div>
+     </div>
+
+
+     <div class="feature">
+      <div class="feature-icon">⚡</div>
+
+      <div>
+       <strong>Instant</strong>
+       <small>Results in Seconds</small>
+      </div>
+     </div>
+
+    </div>
+
+   </div>
+
+
+   <div class="privacy">
+    🔒 Your data is safe with us. We value your privacy.
+   </div>
+
+  </section>
+
+
+
+  <!-- RIGHT SIDE -->
+  <section class="prediction-card">
+
+   <div class="card-header">
+
+    <div class="home-icon">
+     🏠
+    </div>
+
+    <div>
+     <h2>Estimate Home Price</h2>
+
+     <p>
+      Enter your property details below
+     </p>
+    </div>
+
+   </div>
+
+
+   <!-- AREA -->
+
+   <div class="input-group">
+
+    <label>
+     📐 Total Area
+     <span>(Square Feet)</span>
+    </label>
+
+    <input type="number" id="uiSqft" placeholder="e.g. 1200" value="1000">
+
+   </div>
+
+
+
+   <!-- BHK -->
+
+   <div class="input-group">
+
+    <label>
+     🛏️ BHK
+     <span>(Bedrooms)</span>
+    </label>
+
+    <div class="button-group">
+
+     <input type="radio" id="bhk1" name="uiBHK" value="1">
+     <label for="bhk1">1</label>
+
+
+     <input type="radio" id="bhk2" name="uiBHK" value="2" checked>
+     <label for="bhk2">2</label>
+
+
+     <input type="radio" id="bhk3" name="uiBHK" value="3">
+     <label for="bhk3">3</label>
+
+
+     <input type="radio" id="bhk4" name="uiBHK" value="4">
+     <label for="bhk4">4</label>
+
+
+     <input type="radio" id="bhk5" name="uiBHK" value="5">
+     <label for="bhk5">5+</label>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- BATHROOM -->
+
+   <div class="input-group">
+
+    <label>
+     🛁 Bathrooms
+    </label>
+
+    <div class="button-group">
+
+     <input type="radio" id="bath1" name="uiBathrooms" value="1">
+     <label for="bath1">1</label>
+
+
+     <input type="radio" id="bath2" name="uiBathrooms" value="2" checked>
+     <label for="bath2">2</label>
+
+
+     <input type="radio" id="bath3" name="uiBathrooms" value="3">
+     <label for="bath3">3</label>
+
+
+     <input type="radio" id="bath4" name="uiBathrooms" value="4">
+     <label for="bath4">4</label>
+
+
+     <input type="radio" id="bath5" name="uiBathrooms" value="5">
+     <label for="bath5">5+</label>
+
+    </div>
+
+   </div>
+
+
+
+   <!-- LOCATION -->
+
+   <div class="input-group">
+
+    <label>
+     📍 Location
+    </label>
+
+    <select id="uiLocations">
+
+     <option value="" disabled selected>
+      Select a location
+     </option>
+
+    </select>
+
+   </div>
+
+
+
+   <!-- BUTTON -->
+
+   <button class="predict-button" onclick="onClickedEstimatePrice()">
+
+    <span>⚡</span>
+
+    Estimate Price
+
+   </button>
+
+
+
+   <!-- RESULT -->
+
+   <div id="uiEstimatedPrice" class="result">
+
+    <div class="result-icon">
+     🏠
+    </div>
+
+    <div class="result-text">
+
+     <span>Estimated Price</span>
+
+     <strong id="priceValue">
+      -- --
+     </strong>
+
+    </div>
+
+    <b>Lakh</b>
+
+   </div>
+
+  </section>
+
+ </main>
+
+
+
+ <!-- Bottom Stats -->
+
+ <footer>
+
+  <div>
+   <span>📊</span>
+
+   <div>
+    <strong>Market Insights</strong>
+    <small>Based on real market trends</small>
+   </div>
+  </div>
+
+
+  <div>
+   <span>🧠</span>
+
+   <div>
+    <strong>Smart Analytics</strong>
+    <small>Advanced ML algorithms</small>
+   </div>
+  </div>
+
+
+  <div>
+   <span>🔐</span>
+
+   <div>
+    <strong>Secure & Private</strong>
+    <small>Your data stays protected</small>
+   </div>
+  </div>
+
+ </footer>
+
+
+ <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+ <script src="app.js"></script>
+
+</body>
+
+</html>
